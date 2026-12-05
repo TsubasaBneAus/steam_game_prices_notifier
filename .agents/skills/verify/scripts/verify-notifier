@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HARNESS_SRC="$SCRIPT_DIR/harness.go"
+
+if REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null)"; then
+  :
+else
+  REPO_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
+fi
+
+if command -v sha256sum >/dev/null 2>&1; then
+  SRC_SHA="$(sha256sum "$HARNESS_SRC" | awk '{print substr($1, 1, 16)}')"
+else
+  SRC_SHA="$(shasum -a 256 "$HARNESS_SRC" | awk '{print substr($1, 1, 16)}')"
+fi
+
+HARNESS_BIN="/tmp/sgpn-verify-harness-${SRC_SHA}"
+if [ ! -x "$HARNESS_BIN" ]; then
+  TMP_BIN="${HARNESS_BIN}.tmp.$$"
+  (cd "$REPO_ROOT" && go build -o "$TMP_BIN" "$HARNESS_SRC")
+  mv -f "$TMP_BIN" "$HARNESS_BIN"
+fi
+
+if [ $# -eq 0 ]; then
+  exec "$HARNESS_BIN" --help
+fi
+
+SUBCMD="$1"
+shift
+
+if [ "$SUBCMD" = "launch" ]; then
+  exec "$HARNESS_BIN" launch --repo-root "$REPO_ROOT" "$@"
+fi
+
+exec "$HARNESS_BIN" "$SUBCMD" "$@"
