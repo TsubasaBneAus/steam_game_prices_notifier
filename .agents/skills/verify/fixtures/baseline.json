@@ -1,0 +1,135 @@
+{
+  "expected_env": {
+    "STEAM_USER_ID": "dummy_steam_user_id",
+    "NOTION_API_KEY": "dummy_notion_api_key",
+    "NOTION_DATABASE_ID": "dummy_notion_database_id",
+    "DISCORD_WEBHOOK_ID": "dummy_discord_webhook_id",
+    "DISCORD_WEBHOOK_TOKEN": "dummy_discord_webhook_token"
+  },
+  "steam_wishlist": [
+    2701660,
+    105600,
+    251570
+  ],
+  "steam_appdetails": {
+    "2701660": {
+      "title": "DRAGON QUEST III HD-2D Remake",
+      "final_price": 500000,
+      "release_date": "14 Nov, 2024"
+    },
+    "105600": {
+      "title": "Terraria",
+      "final_price": 120000,
+      "release_date": "16 May, 2011"
+    },
+    "251570": {
+      "title": "7 Days to Die",
+      "final_price": 450000,
+      "release_date": "25 Jul, 2024"
+    }
+  },
+  "notion_pages": [
+    {
+      "id": "page-dq3",
+      "properties": {
+        "App ID": {
+          "title": [
+            {
+              "text": {
+                "content": "2701660"
+              }
+            }
+          ]
+        },
+        "Title": {
+          "rich_text": [
+            {
+              "text": {
+                "content": "DRAGON QUEST III HD-2D Remake"
+              }
+            }
+          ]
+        },
+        "Current Price": {
+          "number": 7678
+        },
+        "Lowest Price": {
+          "number": 6000
+        },
+        "Release Date": {
+          "date": {
+            "start": "2024-11-14"
+          }
+        }
+      }
+    },
+    {
+      "id": "page-terraria",
+      "properties": {
+        "App ID": {
+          "title": [
+            {
+              "text": {
+                "content": "105600"
+              }
+            }
+          ]
+        },
+        "Title": {
+          "rich_text": [
+            {
+              "text": {
+                "content": "Terraria"
+              }
+            }
+          ]
+        },
+        "Current Price": {
+          "number": 1200
+        },
+        "Lowest Price": {
+          "number": 600
+        },
+        "Release Date": {
+          "date": {
+            "start": "2011-05-16"
+          }
+        }
+      }
+    },
+    {
+      "id": "page-removed",
+      "properties": {
+        "App ID": {
+          "title": [
+            {
+              "text": {
+                "content": "999999"
+              }
+            }
+          ]
+        },
+        "Title": {
+          "rich_text": [
+            {
+              "text": {
+                "content": "Removed From Wishlist"
+              }
+            }
+          ]
+        },
+        "Current Price": {
+          "number": 3000
+        },
+        "Lowest Price": {
+          "number": 1500
+        },
+        "Release Date": {
+          "date": {
+            "start": "2023-01-10"
+          }
+        }
+      }
+    }
+  ]
+}
